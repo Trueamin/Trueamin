@@ -1,14 +1,9 @@
 name: Generate Contribution Snake
 
 on:
-  # Runs automatically every 12 hours
   schedule:
     - cron: "0 */12 * * *"
-
-  # Allows manual execution from the Actions tab
   workflow_dispatch:
-
-  # Runs on pushes to the main branch
   push:
     branches:
       - main
@@ -29,8 +24,6 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-          # Optional Matrix theme tip: replace the line above with:
-          # dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#47ff99
 
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
